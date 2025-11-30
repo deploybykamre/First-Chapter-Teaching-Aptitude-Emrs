@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teaching Aptitude - Topic 1 Interactive</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .content {
+            padding: 40px;
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .card p, .card ul {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .card ul {
+            padding-left: 25px;
+            margin-top: 10px;
+        }
+
+        .card li {
+            margin: 8px 0;
+        }
+
+        .example-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .example-box strong {
+            color: #f57c00;
+        }
+
+        .definition-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-style: italic;
+        }
+
+        .triangle-diagram {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 250px solid #667eea;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .triangle-text {
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border: 1px solid #ddd;
+            background: white;
+        }
+
+        .comparison-table tr:nth-child(even) td {
+            background: #f8f9fa;
+        }
+
+        .quiz-section {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .quiz-btn {
+            background: #4caf50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+
+        .quiz-btn:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .blooms-pyramid {
+            width: 100%;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .blooms-level {
+            padding: 15px;
+            margin: 5px 0;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .blooms-level:hover {
+            transform: scale(1.05);
+        }
+
+        .level1 { background: #e74c3c; width: 100%; }
+        .level2 { background: #e67e22; width: 90%; margin-left: 5%; }
+        .level3 { background: #f39c12; width: 80%; margin-left: 10%; }
+        .level4 { background: #2ecc71; width: 70%; margin-left: 15%; }
+        .level5 { background: #3498db; width: 60%; margin-left: 20%; }
+        .level6 { background: #9b59b6; width: 50%; margin-left: 25%; }
+
+        .tip-box {
+            background: #fff9e6;
+            border-left: 4px solid #ffcc00;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .tip-box strong {
+            color: #ff9900;
+        }
+
+        .navigation-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: #f8f9fa;
+        }
+
+        .footer-btn {
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .footer-btn:hover {
+            background: #764ba2;
+            transform: translateX(5px);
+        }
+
+        .footer-btn.prev:hover {
+            transform: translateX(-5px);
+        }
+
+        .footer-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .content {
+                padding: 20px;
+            }
+            .card {
+                padding: 15px;
+            }
+            .comparison-table {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Teaching Aptitude - Topic 1</h1>
+            <p>Teaching: Concept, Objectives, Characteristics & Levels</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection(0)">📖 Concept</button>
+            <button class="nav-btn" onclick="showSection(1)">🎯 Characteristics</button>
+            <button class="nav-btn" onclick="showSection(2)">🎓 Objectives</button>
+            <button class="nav-btn" onclick="showSection(3)">📊 Bloom's Taxonomy</button>
+            <button class="nav-btn" onclick="showSection(4)">⬆️ Levels of Teaching</button>
+            <button class="nav-btn" onclick="showSection(5)">✅ Quick Revision</button>
+        </div>
+
+        <!-- Section 1: Concept -->
+        <div class="content active" id="section0">
+            <h2 class="section-title">📖 Part A: Teaching Ka Concept</h2>
+            
+            <div class="card">
+                <h3>🤔 Teaching Kya Hai?</h3>
+                <p><strong>Simple Language Mein:</strong></p>
+                <ul>
+                    <li>Teaching matlab sirf board pe likhna ya lecture dena nahi hai</li>
+                    <li>Teaching ek <strong>planned activity</strong> hai jisme teacher students ko deliberately knowledge transfer karta hai</li>
+                    <li>Yeh ek <strong>two-way process</strong> hai - matlab sirf teacher bolta rahe aur students sunte rahe, aisa nahi</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <strong>📌 Example:</strong><br>
+                Suppose ek teacher Maths padha raha hai. Agar woh sirf formulas bol raha hai aur students samajh nahi rahe, toh yeh <strong>effective teaching nahi hai</strong>. 
+                <br><br>
+                Effective teaching tab hai jab:
+                <ul>
+                    <li>✅ Teacher clear explanation de</li>
+                    <li>✅ Students questions pooch sakein</li>
+                    <li>✅ Students concepts apply kar sakein</li>
+                    <li>✅ Learning actually ho rahi ho</li>
+                </ul>
+            </div>
+
+            <div class="definition-box">
+                <strong>📚 Important Definition:</strong><br>
+                "Teaching ek deliberate, systematic aur organized activity hai jo students mein learning ko facilitate karti hai aur unke behavior mein positive change lati hai"
+            </div>
+
+            <div class="card">
+                <h3>🔑 Teaching Ke 3 Main Points:</h3>
+                <ul>
+                    <li><strong>1. Purposeful hai</strong> - Bina aim ke teaching nahi hoti</li>
+                    <li><strong>2. Interactive hai</strong> - Teacher ↔ Student dono participate karte hain</li>
+                    <li><strong>3. Behavior change lana hai goal</strong> - Matlab students mein kuch change aana chahiye (knowledge, skills, attitude)</li>
+                </ul>
+            </div>
+
+            <div class="quiz-section">
+                <h3>🎯 Quick Quiz 1:</h3>
+                <p><strong>Teaching ek _____ process hai?</strong></p>
+                <button class="quiz-btn" onclick="checkAnswer(0, 'wrong')">One-way</button>
+                <button class="quiz-btn" onclick="checkAnswer(0, 'correct')">Two-way</button>
+                <button class="quiz-btn" onclick="checkAnswer(0, 'wrong')">Three-way</button>
+                <div class="quiz-result" id="quiz0"></div>
+            </div>
+        </div>
+
+        <!-- Section 2: Characteristics -->
+        <div class="content" id="section1">
+            <h2 class="section-title">🎯 Part B: Teaching Ki Characteristics</h2>
+
+            <div class="card">
+                <h3>1️⃣ Teaching Ek Tripolar Process Hai</h3>
+                <p><strong>⚠️ Yeh bahut important point hai exam ke liye!</strong></p>
+                <p>Teaching mein <strong>3 poles (तीन ध्रुव)</strong> hote hain:</p>
+                <ul>
+                    <li>🧑‍🏫 <strong>Teacher</strong> (शिक्षक)</li>
+                    <li>👨‍🎓 <strong>Student</strong> (विद्यार्थी)</li>
+                    <li>📚 <strong>Content/Curriculum</strong> (पाठ्यक्रम)</li>
+                </ul>
+                
+                <div class="triangle-diagram">
+                    <svg width="300" height="280" viewBox="0 0 300 280">
+                        <polygon points="150,20 20,260 280,260" fill="#667eea" stroke="#764ba2" stroke-width="3"/>
+                        <text x="150" y="50" text-anchor="middle" fill="white" font-size="18" font-weight="bold">👨‍🏫 TEACHER</text>
+                        <text x="50" y="250" text-anchor="middle" fill="white" font-size="18" font-weight="bold">👨‍🎓 STUDENT</text>
+                        <text x="250" y="250" text-anchor="middle" fill="white" font-size="18" font-weight="bold">📚 CONTENT</text>
+                        <line x1="150" y1="60" x2="50" y2="240" stroke="white" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="150" y1="60" x2="250" y2="240" stroke="white" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="50" y1="250" x2="250" y2="250" stroke="white" stroke-width="2" stroke-dasharray="5,5"/>
+                    </svg>
+                </div>
+                
+                <p><strong>Teeno ka hona zaroori hai.</strong> Agar koi ek missing hai toh teaching complete nahi hai.</p>
+            </div>
+
+            <div class="card">
+                <h3>2️⃣ Teaching Ek Purposeful Activity Hai</h3>
+                <p>Matlab har teaching ka koi na koi <strong>clear objective</strong> hota hai:</p>
+                <ul>
+                    <li>❓ Kya students ko sikhana hai?</li>
+                    <li>❓ Kyun sikhana hai?</li>
+                    <li>❓ Kaise sikhana hai?</li>
+                </ul>
+                <div class="example-box">
+                    <strong>Example:</strong><br>
+                    • English teacher ka purpose: Students ko grammar aur communication skills sikhana<br>
+                    • Science teacher ka purpose: Scientific concepts aur experiments samjhana
+                </div>
+                <p><strong>⚠️ Bina purpose ke teaching sirf time waste hai!</strong></p>
+            </div>
+
+            <div class="card">
+                <h3>3️⃣ Teaching Ek Interactive Process Hai</h3>
+                <p>Yeh <strong>one-way communication</strong> nahi hai jahan sirf teacher bolte rahe.</p>
+                
+                <table class="comparison-table">
+                    <tr>
+                        <th>✅ Acchi Teaching Mein:</th>
+                        <th>❌ Poor Teaching Mein:</th>
+                    </tr>
+                    <tr>
+                        <td>Teacher explain karta hai</td>
+                        <td>Teacher lecture maarta rehta hai</td>
+                    </tr>
+                    <tr>
+                        <td>Students questions poochte hain</td>
+                        <td>Students bas sunte rehte hain</td>
+                    </tr>
+                    <tr>
+                        <td>Discussion hota hai</td>
+                        <td>Koi interaction nahi</td>
+                    </tr>
+                    <tr>
+                        <td>Doubts clear hote hain</td>
+                        <td>Doubts ignore hote hain</td>
+                    </tr>
+                    <tr>
+                        <td>Feedback milta hai (dono taraf)</td>
+                        <td>Koi feedback nahi</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>4️⃣ Teaching Both Art Aur Science Hai</h3>
+                <p><strong>🔬 Science kyun?</strong></p>
+                <ul>
+                    <li>Teaching ke scientific principles hain (psychology, pedagogy)</li>
+                    <li>Systematic planning chahiye</li>
+                    <li>Research-based methods use karte hain</li>
+                    <li>Objectives, methodology, evaluation - sab planned</li>
+                </ul>
+                
+                <p><strong>🎨 Art kyun?</strong></p>
+                <ul>
+                    <li>Har teacher ka apna unique style hota hai</li>
+                    <li>Creativity chahiye</li>
+                    <li>Flexibility chahiye (situation ke according adjust karna)</li>
+                    <li>Expression aur communication - yeh art hai</li>
+                </ul>
+                
+                <div class="example-box">
+                    <strong>Example:</strong> Same chapter padhane ke liye alag-alag teachers apna-apna creative way use karte hain!
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>5️⃣ Teaching Ek Social Activity Hai</h3>
+                <p>Teaching sirf classroom mein nahi hoti - yeh <strong>society se connected</strong> hai:</p>
+                <ul>
+                    <li>🌍 <strong>Society ke liye:</strong> Students ko society ke liye tayyar karna</li>
+                    <li>🏛️ <strong>Society dwara:</strong> Society ke values, culture pass on karna</li>
+                </ul>
+                <div class="example-box">
+                    <strong>Example:</strong> Teacher students ko honesty, discipline sikhata hai - yeh society ke liye beneficial hai
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>6️⃣ Teaching Dynamic Hai</h3>
+                <p><strong>Dynamic</strong> matlab <strong>changing, flexible</strong></p>
+                <ul>
+                    <li>Har situation different hoti hai</li>
+                    <li>Har class different hoti hai</li>
+                    <li>Same method har jagah kaam nahi karta</li>
+                    <li>Teacher ko adjust karna padta hai</li>
+                </ul>
+                <div class="example-box">
+                    <strong>Example:</strong><br>
+                    • Morning class mein students fresh hain → Complex topics padha sakte ho<br>
+                    • Last period mein students tired hain → Interactive activities better hain
+                </div>
+            </div>
+
+            <div class="quiz-section">
+                <h3>🎯 Quick Quiz 2:</h3>
+                <p><strong>Teaching mein kitne poles hote hain?</strong></p>
+                <button class="quiz-btn" onclick="checkAnswer(1, 'wrong')">2 poles</button>
+                <button class="quiz-btn" onclick="checkAnswer(1, 'correct')">3 poles (Tripolar)</button>
+                <button class="quiz-btn" onclick="checkAnswer(1, 'wrong')">4 poles</button>
+                <div class="quiz-result" id="quiz1"></div>
+            </div>
+        </div>
+
+        <!-- Section 3: Objectives -->
+        <div class="content" id="section2">
+            <h2 class="section-title">🎓 Part C: Teaching Ke Objectives</h2>
+
+            <div class="card">
+                <p>Teaching ke <strong>3 main types of objectives</strong> hote hain:</p>
+            </div>
+
+            <div class="card">
+                <h3>1️⃣ Cognitive Objectives (संज्ञानात्मक उद्देश्य)</h3>
+                <p><strong>Cognitive</strong> matlab jo <strong>dimag/thinking</strong> se related hai.</p>
+                
+                <p><strong>Isme kya aata hai:</strong></p>
+                <ul>
+                    <li>🧠 Knowledge gain karna (ज्ञान प्राप्त करना)</li>
+                    <li>💡 Understanding develop karna (समझ विकसित करना)</li>
+                    <li>🤔 Thinking skills improve karna</li>
+                    <li>📝 Memory develop karna</li>
+                    <li>🔍 Problem-solving ability</li>
+                </ul>
+                
+                <div class="example-box">
+                    <strong>Examples:</strong><br>
+                    ✅ Student ko Maths ke formulas yaad ho<br>
+                    ✅ Student History ki dates yaad rakhe<br>
+                    ✅ Student Science ke concepts samajhe<br>
+                    ✅ Student equations solve kar sake
+                </div>
+                
+                <div class="example-box">
+                    <strong>Real-life Example:</strong><br>
+                    Jab teacher kehta hai: "Baccho, aaj tum Photosynthesis ka process samjhoge" - yeh <strong>cognitive objective</strong> hai.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>2️⃣ Affective Objectives (भावनात्मक उद्देश्य)</h3>
+                <p><strong>Affective</strong> matlab jo <strong>feelings, emotions, attitudes</strong> se related hai.</p>
+                
+                <p><strong>Isme kya aata hai:</strong></p>
+                <ul>
+                    <li>❤️ Values develop karna (मूल्य)</li>
+                    <li>🎭 Attitudes develop karna (दृष्टिकोण)</li>
+                    <li>⭐ Interests create karna (रुचि)</li>
+                    <li>👏 Appreciation develop karna (सराहना)</li>
+                    <li>⚖️ Ethics sikhana</li>
+                </ul>
+                
+                <div class="example-box">
+                    <strong>Examples:</strong><br>
+                    ✅ Student mein honesty aaye<br>
+                    ✅ Student reading mein interest le<br>
+                    ✅ Student discipline follow kare<br>
+                    ✅ Student environment ki care kare<br>
+                    ✅ Subject ke towards positive attitude ho
+                </div>
+                
+                <div class="example-box">
+                    <strong>Real-life Example:</strong><br>
+                    Teacher kehta hai: "Baccho, hamesha sach bolna chahiye" - yeh <strong>affective objective</strong> hai kyunki yahan <strong>value</strong> (honesty) sikha rahe hain.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>3️⃣ Psychomotor Objectives (क्रियात्मक/मनोगत्यात्मक उद्देश्य)</h3>
+                <p><strong>Psychomotor</strong> matlab jo <strong>physical skills/actions</strong> se related hai.</p>
+                
+                <p><strong>Isme kya aata hai:</strong></p>
+                <ul>
+                    <li>🤸 Physical coordination</li>
+                    <li>✋ Motor skills</li>
+                    <li>🔧 Practical abilities</li>
+                    <li>👐 Hands-on skills</li>
+                </ul>
+                
+                <div class="example-box">
+                    <strong>Examples:</strong><br>
+                    ✅ Lab mein experiment perform karna<br>
+                    ✅ Computer typing karna<br>
+                    ✅ Drawing/Painting karna<br>
+                    ✅ Sports skills (cricket khelna, football)<br>
+                    ✅ Musical instruments bajana
+                </div>
+                
+                <div class="example-box">
+                    <strong>Real-life Example:</strong><br>
+                    Science lab mein teacher kehta hai: "Aaj tum khud se yeh experiment karoge" - yeh <strong>psychomotor objective</strong> hai.
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Exam Tip:</strong><br>
+                <strong>याद रखने का shortcut: CAP</strong><br>
+                • <strong>C</strong>ognitive - Dimag (Knowledge, Understanding)<br>
+                • <strong>A</strong>ffective - Dil (Feelings, Values, Attitudes)<br>
+                • <strong>P</strong>sychomotor - Haath (Physical Skills, Actions)
+            </div>
+
+            <div class="quiz-section">
+                <h3>🎯 Quick Quiz 3:</h3>
+                <p><strong>"Student ko honesty sikhana" - Yeh kis type ka objective hai?</strong></p>
+                <button class="quiz-btn" onclick="checkAnswer(2, 'wrong')">Cognitive</button>
+                <button class="quiz-btn" onclick="checkAnswer(2, 'correct')">Affective</button>
+                <button class="quiz-btn" onclick="checkAnswer(2, 'wrong')">Psychomotor</button>
+                <div class="quiz-result" id="quiz2"></div>
+            </div>
+        </div>
+
+        <!-- Section 4: Bloom's Taxonomy -->
+        <div class="content" id="section3">
+            <h2 class="section-title">📊 Bloom's Taxonomy (Bahut Important!)</h2>
+
+            <div class="card">
+                <h3>🎯 Benjamin Bloom Ne Cognitive Objectives Ko 6 Levels Mein Divide Kiya:</h3>
+                <p><strong>⚠️ Yeh bahut zyada pucha jata hai exams mein!</strong></p>
+            </div>
+
+            <div class="blooms-pyramid">
+                <div class="blooms-level level6" onclick="showBloomsDetail(6)">
+                    <strong>6. EVALUATION</strong> (मूल्यांकन)<br>
+                    Judge karna, Critique karna
+                </div>
+                <div class="blooms-level level5" onclick="showBloomsDetail(5)">
+                    <strong>5. SYNTHESIS</strong> (संश्लेषण)<br>
+                    Create karna, Naya banana
+                </div>
+                <div class="blooms-level level4" onclick="showBloomsDetail(4)">
+                    <strong>4. ANALYSIS</strong> (विश्लेषण)<br>
+                    Break down karke samajhna
+                </div>
+                <div class="blooms-level level3" onclick="showBloomsDetail(3)">
+                    <strong>3. APPLICATION</strong> (अनुप्रयोग)<br>
+                    Real-life mein use karna
+                </div>
+                <div class="blooms-level level2" onclick="showBloomsDetail(2)">
+                    <strong>2. COMPREHENSION</strong> (बोध)<br>
+                    Samajhna, Explain karna
+                </div>
+                <div class="blooms-level level1" onclick="showBloomsDetail(1)">
+                    <strong>1. KNOWLEDGE</strong> (ज्ञान)<br>
+                    Yaad karna, Recall karna
+                </div>
+            </div>
+
+            <div id="bloomsDetail"></div>
+
+            <div class="card">
+                <h3>📝 Detailed Explanation:</h3>
+                
+                <div style="margin: 20px 0; padding: 15px; background: #ffe6e6; border-radius: 10px;">
+                    <h4 style="color: #e74c3c;">Level 1: KNOWLEDGE (याद करना)</h4>
+                    <p>• Bas yaad karna, recall karna</p>
+                    <p><strong>Example:</strong> "Delhi India ki capital hai" - ya
+                        ad karna</p>
+<p><strong>Keywords:</strong> Define, List, Name, Identify, Recall</p>
+</div>
+<div style="margin: 20px 0; padding: 15px; background: #ffe8d6; border-radius: 10px;">
+                <h4 style="color: #e67e22;">Level 2: COMPREHENSION (समझना)</h4>
+                <p>• Samajhna, explain kar pana</p>
+                <p><strong>Example:</strong> "Photosynthesis kaise hota hai samjhao"</p>
+                <p><strong>Keywords:</strong> Explain, Describe, Summarize, Interpret</p>
+            </div>
+
+            <div style="margin: 20px 0; padding: 15px; background: #fff3d6; border-radius: 10px;">
+                <h4 style="color: #f39c12;">Level 3: APPLICATION (लागू करना)</h4>
+                <p>• Real-life mein use karna</p>
+                <p><strong>Example:</strong> "Pythagorean theorem se triangle ki side nikalo"</p>
+                <p><strong>Keywords:</strong> Apply, Use, Solve, Demonstrate</p>
+            </div>
+
+            <div style="margin: 20px 0; padding: 15px; background: #d6f5d6; border-radius: 10px;">
+                <h4 style="color: #2ecc71;">Level 4: ANALYSIS (विश्लेषण करना)</h4>
+                <p>• Break down karke samajhna</p>
+                <p><strong>Example:</strong> "Is poem mein kaun se literary devices use hue hain?"</p>
+                <p><strong>Keywords:</strong> Analyze, Compare, Examine, Differentiate</p>
+            </div>
+
+            <div style="margin: 20px 0; padding: 15px; background: #d6e8f5; border-radius: 10px;">
+                <h4 style="color: #3498db;">Level 5: SYNTHESIS (संश्लेषण/निर्माण)</h4>
+                <p>• Naya kuch create karna</p>
+                <p><strong>Example:</strong> "Apni khud ki poem likho"</p>
+                <p><strong>Keywords:</strong> Create, Design, Compose, Construct</p>
+            </div>
+
+            <div style="margin: 20px 0; padding: 15px; background: #e8d6f5; border-radius: 10px;">
+                <h4 style="color: #9b59b6;">Level 6: EVALUATION (मूल्यांकन)</h4>
+                <p>• Judge karna, critique karna</p>
+                <p><strong>Example:</strong> "Ye solution sahi hai ya galat? Kyun?"</p>
+                <p><strong>Keywords:</strong> Evaluate, Judge, Justify, Critique</p>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <strong>💡 Yaad Rakhne Ka Trick:</strong><br>
+            <strong>K C A A S E</strong> (Knowledge, Comprehension, Application, Analysis, Synthesis, Evaluation)<br>
+            <strong>Ya phir:</strong> "Kabhi Confusion Avoid Karne Analysis Se Evaluation" 😄
+        </div>
+
+        <div class="quiz-section">
+            <h3>🎯 Quick Quiz 4:</h3>
+            <p><strong>"Is novel ki ending acchi hai ya buri? Apna opinion do" - Yeh Bloom's Taxonomy ke kis level ka question hai?</strong></p>
+            <button class="quiz-btn" onclick="checkAnswer(3, 'wrong')">Knowledge</button>
+            <button class="quiz-btn" onclick="checkAnswer(3, 'wrong')">Application</button>
+            <button class="quiz-btn" onclick="checkAnswer(3, 'correct')">Evaluation</button>
+            <div class="quiz-result" id="quiz3"></div>
+        </div>
+    </div>
+
+    <!-- Section 5: Levels of Teaching -->
+    <div class="content" id="section4">
+        <h2 class="section-title">⬆️ Part D: Teaching Ke Levels</h2>
+
+        <div class="card">
+            <p>Teaching ke <strong>3 levels</strong> hote hain complexity ke according:</p>
+        </div>
+
+        <div class="card">
+            <h3>Level 1: Memory Level Teaching (MLT) - स्मृति स्तर</h3>
+            <p><strong>⚠️ Yeh sabse basic aur lowest level hai.</strong></p>
+            
+            <p><strong>Characteristics:</strong></p>
+            <ul>
+                <li>📝 <strong>Rote learning</strong> (रट्टा मारना)</li>
+                <li>Bas yaad karna hai, samajhna zaroori nahi</li>
+                <li><strong>Teacher-dominated</strong> - sirf teacher bolta hai</li>
+                <li>Mechanical learning</li>
+                <li><strong>Thoughtless teaching</strong> kehte hain isko</li>
+            </ul>
+
+            <div class="example-box">
+                <strong>Examples:</strong><br>
+                • Multiplication tables yaad karna: 2×1=2, 2×2=4...<br>
+                • Historical dates yaad karna: "1947 mein India azaad hua"<br>
+                • Chemical formulas yaad karna: H₂O<br>
+                • Poems ratt lena
+            </div>
+
+            <p><strong>Process:</strong></p>
+            <ol>
+                <li>Teacher repetition karwata hai</li>
+                <li>Students repeat karte hain</li>
+                <li>Yaad ho gaya - bas!</li>
+            </ol>
+
+            <p><strong>❌ Limitations:</strong></p>
+            <ul>
+                <li>Koi understanding nahi</li>
+                <li>Application nahi ho sakti</li>
+                <li>Jaldi bhool jate hain</li>
+                <li>Creative thinking develop nahi hoti</li>
+            </ul>
+
+            <p><strong>✅ Jab use karte hain:</strong></p>
+            <ul>
+                <li>Primary classes mein (chhote bacchon ke liye)</li>
+                <li>Basic facts yaad karne ke liye</li>
+                <li>Foundation level pe</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Level 2: Understanding Level Teaching (ULT) - बोध स्तर</h3>
+            <p><strong>⚠️ Yeh moderate level hai - better than MLT.</strong></p>
+            
+            <p><strong>Characteristics:</strong></p>
+            <ul>
+                <li>💡 <strong>Concepts ko samajhna</strong> main goal hai</li>
+                <li>Teacher aur student <strong>dono active</strong> hain</li>
+                <li>Questions-answers hote hain</li>
+                <li>Meaningful learning</li>
+                <li>"Why" aur "How" pe focus</li>
+            </ul>
+
+            <div class="example-box">
+                <strong>Examples:</strong><br>
+                • Photosynthesis ko samajhna (sirf yaad nahi karna)<br>
+                • Maths problems solve karna (formula samajhkar)<br>
+                • Grammar rules samajhkar apply karna
+            </div>
+
+            <h4 style="color: #764ba2; margin-top: 20px;">📚 Morrison's 5 Steps (Important!)</h4>
+            
+            <div style="background: #f0f8ff; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                <p><strong>Step 1: EXPLORATION (पूर्व ज्ञान जानना)</strong></p>
+                <p>Students ka previous knowledge check karna</p>
+                <p><em>Example: "Baccho, tumhe plant ke baare mein kya pata hai?"</em></p>
+            </div>
+
+            <div style="background: #f0fff0; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                <p><strong>Step 2: PRESENTATION (प्रस्तुतीकरण)</strong></p>
+                <p>New content present karna, Clear explanation dena</p>
+                <p><em>Example: "Aaj hum Photosynthesis padhenge..."</em></p>
+            </div>
+
+            <div style="background: #fffaf0; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                <p><strong>Step 3: ASSIMILATION (आत्मसात करना)</strong></p>
+                <p>Students information ko absorb karte hain, Samajhte hain aur accept karte hain</p>
+                <p><em>Self-study, reading</em></p>
+            </div>
+
+            <div style="background: #fff0f5; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                <p><strong>Step 4: ORGANIZATION (व्यवस्थित करना)</strong></p>
+                <p>Information ko systematically arrange karna</p>
+                <p><em>Notes banana, main points nikalana</em></p>
+            </div>
+
+            <div style="background: #f5f0ff; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                <p><strong>Step 5: RECITATION (मौखिक अभिव्यक्ति)</strong></p>
+                <p>Students apne words mein explain karte hain</p>
+                <p><em>Oral tests, presentations</em></p>
+            </div>
+
+            <p><strong>✅ Benefits:</strong></p>
+            <ul>
+                <li>Long-term retention</li>
+                <li>Application possible</li>
+                <li>Better understanding</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Level 3: Reflective Level Teaching (RLT) - चिंतन स्तर</h3>
+            <p><strong>⚠️ Yeh highest aur most advanced level hai.</strong></p>
+            
+            <p><strong>Characteristics:</strong></p>
+            <ul>
+                <li>🧠 <strong>Critical thinking</strong> aur <strong>problem-solving</strong></li>
+                <li><strong>Research-based approach</strong></li>
+                <li><strong>Student-centered</strong> - student khud explore karta hai</li>
+                <li>Creative thinking develop hoti hai</li>
+                <li>Original solutions nikalte hain</li>
+                <li>"What if" questions</li>
+            </ul>
+
+            <div class="example-box">
+                <strong>Examples:</strong><br>
+                • Research projects<br>
+                • Case studies analyze karna<br>
+                • New theories develop karna<br>
+                • Creative writing<br>
+                • Scientific inventions
+            </div>
+
+            <h4 style="color: #764ba2; margin-top: 20px;">🔍 Hunt's Contribution:</h4>
+            <p>Hunt ne bola ki is level pe:</p>
+            <ol>
+                <li>Problem identify karna</li>
+                <li>Hypothesis banana</li>
+                <li>Data collect karna</li>
+                <li>Analysis karna</li>
+                <li>Conclusion nikalna</li>
+            </ol>
+
+            <p><strong>Process:</strong></p>
+            <ol>
+                <li>Teacher problem present karta hai</li>
+                <li>Students critically think karte hain</li>
+                <li>Different solutions explore karte hain</li>
+                <li>Original approach develop karte hain</li>
+                <li>Conclusions discuss karte hain</li>
+            </ol>
+
+            <p><strong>✅ Benefits:</strong></p>
+            <ul>
+                <li>Independent thinking</li>
+                <li>Innovation</li>
+                <li>Research skills</li>
+                <li>Highest level of learning</li>
+            </ul>
+
+            <p><strong>✅ Jab use karte hain:</strong></p>
+            <ul>
+                <li>Higher education (colleges, universities)</li>
+                <li>Research programs</li>
+                <li>Advanced learners ke liye</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>📊 Quick Comparison - 3 Levels</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Feature</th>
+                    <th>MLT (Memory)</th>
+                    <th>ULT (Understanding)</th>
+                    <th>RLT (Reflective)</th>
+                </tr>
+                <tr>
+                    <td><strong>Focus</strong></td>
+                    <td>Yaad karna</td>
+                    <td>Samajhna</td>
+                    <td>Create karna</td>
+                </tr>
+                <tr>
+                    <td><strong>Teacher Role</strong></td>
+                    <td>Dominant</td>
+                    <td>Facilitator</td>
+                    <td>Guide</td>
+                </tr>
+                <tr>
+                    <td><strong>Student Role</strong></td>
+                    <td>Passive</td>
+                    <td>Active</td>
+                    <td>Highly Active</td>
+                </tr>
+                <tr>
+                    <td><strong>Thinking</strong></td>
+                    <td>Minimal</td>
+                    <td>Moderate</td>
+                    <td>Maximum</td>
+                </tr>
+                <tr>
+                    <td><strong>Example</strong></td>
+                    <td>Tables yaad karna</td>
+                    <td>Concepts samajhna</td>
+                    <td>Research projects</td>
+                </tr>
+                <tr>
+                    <td><strong>Best For</strong></td>
+                    <td>Primary classes</td>
+                    <td>Secondary education</td>
+                    <td>Higher education</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="tip-box">
+            <strong>💡 Yaad Rakhne Ka Shortcut:</strong><br>
+            <strong>MUR</strong> - Memory, Understanding, Reflective<br>
+            <strong>Morrison's Steps: EPAOR</strong> - Exploration, Presentation, Assimilation, Organization, Recitation
+        </div>
+
+        <div class="quiz-section">
+            <h3>🎯 Quick Quiz 5:</h3>
+            <p><strong>Morrison's 5 steps kis level of teaching se related hain?</strong></p>
+            <button class="quiz-btn" onclick="checkAnswer(4, 'wrong')">Memory Level</button>
+            <button class="quiz-btn" onclick="checkAnswer(4, 'correct')">Understanding Level</button>
+            <button class="quiz-btn" onclick="checkAnswer(4, 'wrong')">Reflective Level</button>
+            <div class="quiz-result" id="quiz4"></div>
+        </div>
+    </div>
+
+    <!-- Section 6: Quick Revision -->
+    <div class="content" id="section5">
+        <h2 class="section-title">✅ Quick Revision - Topic 1</h2>
+
+        <div class="card" style="background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);">
+            <h3>🎯 Exam Tips for Topic 1:</h3>
+            <h4>याद रखने के लिए shortcuts:</h4>
+            <ul>
+                <li><strong>Teaching = TPC</strong> (Tripolar: Teacher-Pupil-Content)</li>
+                <li><strong>3 Objectives = CAP</strong> (Cognitive, Affective, Psychomotor)</li>
+                <li><strong>3 Levels = MUR</strong> (Memory, Understanding, Reflective)</li>
+                <li><strong>Morrison's Steps = EPAOR</strong> (Exploration, Presentation, Assimilation, Organization, Recitation)</li>
+                <li><strong>Bloom's = K C A A S E</strong> (Knowledge, Comprehension, Application, Analysis, Synthesis, Evaluation)</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>📝 Exam Mein Kya Aata Hai Is Topic Se:</h3>
+            <ul>
+                <li>✅ Teaching ki definition (2-3 marks)</li>
+                <li>✅ Characteristics (6 points likhna) (3-5 marks)</li>
+                <li>✅ Objectives ke 3 types examples ke saath (3-5 marks)</li>
+                <li>✅ Teaching ke 3 levels comparison (5-6 marks)</li>
+                <li>✅ Morrison's 5 steps (3-4 marks)</li>
+                <li>✅ Bloom's Taxonomy (4-5 marks)</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>🔑 Key Points Summary:</h3>
+            
+            <div style="background: #e3f2fd; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                <h4>📖 Teaching Ka Concept:</h4>
+                <ul>
+                    <li>Purposeful activity</li>
+                    <li>Two-way process</li>
+                    <li>Behavior change lana hai goal</li>
+                </ul>
+            </div>
+
+            <div style="background: #f3e5f5; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                <h4>🎯 6 Characteristics:</h4>
+                <ul>
+                    <li>1. Tripolar Process</li>
+                    <li>2. Purposeful Activity</li>
+                    <li>3. Interactive Process</li>
+                    <li>4. Art & Science</li>
+                    <li>5. Social Activity</li>
+                    <li>6. Dynamic</li>
+                </ul>
+            </div>
+
+            <div style="background: #e8f5e9; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                <h4>🎓 3 Objectives:</h4>
+                <ul>
+                    <li><strong>Cognitive:</strong> Knowledge, Understanding (Dimag)</li>
+                    <li><strong>Affective:</strong> Values, Attitudes (Dil)</li>
+                    <li><strong>Psychomotor:</strong> Physical Skills (Haath)</li>
+                </ul>
+            </div>
+
+            <div style="background: #fff3e0; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                <h4>📊 Bloom's 6 Levels:</h4>
+                <ul>
+                    <li>1. Knowledge → 2. Comprehension → 3. Application</li>
+                    <li>4. Analysis → 5. Synthesis → 6. Evaluation</li>
+                </ul>
+            </div>
+
+            <div style="background: #fce4ec; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                <h4>⬆️ 3 Teaching Levels:</h4>
+                <ul>
+                    <li><strong>MLT:</strong> Rote learning, Teacher-dominated</li>
+                    <li><strong>ULT:</strong> Understanding, Morrison's 5 steps</li>
+                    <li><strong>RLT:</strong> Critical thinking, Research-based</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+            <h3>💡 Important Points Yaad Rakho:</h3>
+            <ul>
+                <li>🔸 Teaching ek TRIPOLAR process hai (Teacher-Student-Content)</li>
+                <li>🔸 Teaching ke 3 objectives: CAP (Cognitive, Affective, Psychomotor)</li>
+                <li>🔸 Bloom's Taxonomy mein 6 levels hain - order yaad rakho!</li>
+                <li>🔸 Morrison's 5 steps Understanding Level se related hain</li>
+                <li>🔸 RLT highest level hai - research aur critical thinking</li>
+                <li>🔸 Teaching both ART aur SCIENCE hai</li>
+                <li>🔸 Teaching DYNAMIC hai - flexible honi chahiye</li>
+            </ul>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #fdeb71 0%, #f8d800 100%);">
+            <h3>✍️ Exam Writing Tips:</h3>
+            <ul>
+                <li>📌 Definitions clearly likhna</li>
+                <li>📌 Points numbered form mein likhna (1, 2, 3...)</li>
+                <li>📌 Examples zaror dena</li>
+                <li>📌 Diagrams banana (Triangle for Tripolar, Pyramid for Bloom's)</li>
+                <li>📌 Headings aur subheadings use karna</li>
+                <li>📌 Comparison table banana jahan possible ho</li>
+                <li>📌 Keywords underline karna</li>
+            </ul>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white;">
+            <h3 style="color: white;">🎉 Congratulations!</h3>
+            <h2 style="color: white;">Topic 1 Complete! 🎓</h2>
+            <p style="font-size: 1.2em; color: white;">Aapne Teaching Aptitude ka pehla topic successfully complete kar liya!</p>
+            <p style="color: white;"><strong>Agli baar mujhe bolo jab aap Topic 2 (Learner's Characteristics) seekhna chahte ho! 😊</strong></p>
+        </div>
+    </div>
+
+    <div class="navigation-footer">
+        <button class="footer-btn prev" onclick="previousSection()" id="prevBtn">⬅️ Previous</button>
+        <button class="footer-btn" onclick="nextSection()" id="nextBtn">Next ➡️</button>
+    </div>
+</div>
+
+<script>
+    let currentSection = 0;
+    const totalSections = 6;
+
+    function showSection(index) {
+        // Hide all sections
+        const sections = document.querySelectorAll('.content');
+        sections.forEach(section => section.classList.remove('active'));
+        
+        // Remove active class from all nav buttons
+        const navBtns = document.querySelectorAll('.nav-btn');
+        navBtns.forEach(btn => btn.classList.remove('active'));
+        
+        // Show selected section
+        document.getElementById('section' + index).classList.add('active');
+        navBtns[index].classList.add('active');
+        
+        currentSection = index;
+        updateProgress();
+        updateNavigationButtons();
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSection() {
+        if (currentSection < totalSections - 1) {
+            showSection(currentSection + 1);
+        }
+    }
+
+    function previousSection() {
+        if (currentSection > 0) {
+            showSection(currentSection - 1);
+        }
+    }
+
+    function updateProgress() {
+        const progress = ((currentSection + 1) / totalSections) * 100;
+        document.getElementById('progressFill').style.width = progress + '%';
+    }
+
+    function updateNavigationButtons() {
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        prevBtn.disabled = currentSection === 0;
+        nextBtn.disabled = currentSection === totalSections - 1;
+    }
+
+    function checkAnswer(quizNum, answer) {
+        const resultDiv = document.getElementById('quiz' + quizNum);
+        resultDiv.style.display = 'block';
+        
+        if (answer === 'correct') {
+            resultDiv.className = 'quiz-result correct';
+            resultDiv.innerHTML = '✅ Bilkul sahi! Bahut accha!';
+        } else {
+            resultDiv.className = 'quiz-result incorrect';
+            resultDiv.innerHTML = '❌ Galat! Phir se try karo.';
+        }
+        
+        setTimeout(() => {
+            resultDiv.style.display = 'none';
+        }, 3000);
+    }
+
+    function showBloomsDetail(level) {
+        const detailDiv = document.getElementById('bloomsDetail');
+        let content = '';
+        
+        switch(level) {
+            case 1:
+                content = `
+                    <div class="card" style="background: linear-gradient(135deg, #ffe6e6 0%, #ffcccc 100%);">
+                        <h3>Level 1: KNOWLEDGE (ज्ञान)</h3>
+                        <p><strong>Yaad karna, Recall karna</strong></p>
+                        <p>Example: "Delhi India ki capital hai" - yaad karna</p>
+                        <p>Keywords: Define, List, Name, Identify, Recall</p>
+                    </div>
+                `;
+                break;
+            case 2:
+                content = `
+                    <div class="card" style="background: linear-gradient(135deg, #ffe8d6 0%, #ffd6b3 100%);">
+                        <h3>Level 2: COMPREHENSION (बोध)</h3>
+                        <p><strong>Samajhna, Explain karna</strong></p>
+                        <p>Example: "Photosynthesis kaise hota hai samjhao"</p>
+                        <p>Keywords: Explain, Describe, Summarize, Interpret</p>
+                    </div>
+                `;
+                break;
+            case 3:
+                content = `
+                    <div class="card" style="background: linear-gradient(135deg, #fff3d6 0%, #ffe699 100%);">
+                        <h3>Level 3: APPLICATION (अनुप्रयोग)</h3>
+                        <p><strong>Real-life mein use karna</strong></p>
+                        <p>Example: "Pythagorean theorem se triangle ki side nikalo"</p>
+                        <p>Keywords: Apply, Use, Solve, Demonstrate</p>
+                    </div>
+                `;
+                break;
+            case 4:
+                content = `
+                    <div class="card" style="background: linear-gradient(135deg, #d6f5d6 0%, #b3e6b3 100%);">
+                        <h3>Level 4: ANALYSIS (विश्लेषण)</h3>
+                        <p><strong>Break down karke samajhna</strong></p>
+                        <p>Example: "Is poem mein kaun se literary devices use hue hain?"</p>
+                        <p>Keywords: Analyze, Compare, Examine, Differentiate</p>
+                    </div>
+                `;
+                break;
+            case 5:
+                content = `
+                    <div class="card" style="background: linear-gradient(135deg, #d6e8f5 0%, #b3d9ff 100%);">
+                        <h3>Level 5: SYNTHESIS (संश्लेषण)</h3>
+                        <p><strong>Naya kuch create karna</strong></p>
+                        <p>Example: "Apni khud ki poem likho"</p>
+                        <p>Keywords: Create, Design, Compose, Construct</p>
+                    </div>
+                `;
+                break;
+            case 6:
+                content = `
+                    <div class="card" style="background: linear-gradient(135deg, #e8d6f5 0%, #d6b3ff 100%);">
+                        <h3>Level 6: EVALUATION (मूल्यांकन)</h3>
+                        <p><strong>Judge karna, Critique karna</strong></p>
+                        <p>Example: "Ye solution sahi hai ya galat? Kyun?"</p>
+                        <p>Keywords: Evaluate, Judge, Justify, Critique</p>
+                    </div>
+                `;
+                break;
+        }
+        
+        detailDiv.innerHTML = content;
+    }
+
+    // Initialize
+    updateProgress();
+    updateNavigationButtons();
+</script>
+</body>
+</html>
